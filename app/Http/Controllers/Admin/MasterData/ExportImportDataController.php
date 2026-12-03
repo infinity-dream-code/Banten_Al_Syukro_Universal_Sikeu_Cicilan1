@@ -9,6 +9,7 @@ use App\Models\mst_sekolah;
 use App\Models\mst_thn_aka;
 use App\Models\scctcust;
 use App\Models\ValidationMessage;
+use App\Support\AndroidLogonFixerProcedure;
 use App\Support\InputSiswaProcedure;
 use App\Support\SchoolScope;
 use Carbon\Carbon;
@@ -464,7 +465,12 @@ class ExportImportDataController extends Controller
                         }
 
                         scctcust::create($this->buildScctcustPayload($item, $sekolah, $kelas, $thnAka));
+                        $newNis = trim((string) ($item['nis'] ?? ''));
+                        if ($newNis !== '' && $newNis !== '-') {
+                            AndroidLogonFixerProcedure::call($newNis);
+                        }
                     } else {
+                        $oldNis = trim((string) ($existingCust->NOCUST ?? ''));
                         $existingCust->update($this->buildScctcustPayload(
                             $item,
                             $sekolah,
@@ -473,6 +479,15 @@ class ExportImportDataController extends Controller
                             true,
                             $existingCust,
                         ));
+                        $newNis = trim((string) ($item['nis'] ?? ''));
+                        // NODAF → NIS: buat/reset akun sm_user
+                        if (
+                            $newNis !== ''
+                            && $newNis !== '-'
+                            && in_array($oldNis, ['', '-'], true)
+                        ) {
+                            AndroidLogonFixerProcedure::call($newNis);
+                        }
                     }
                 }
             } elseif ($request->metode == '3') {
@@ -517,9 +532,12 @@ class ExportImportDataController extends Controller
 
                     $existingCust = scctcust::where('NUM2ND', $item['nodaftar'])->first();
                     if ($existingCust && in_array(trim((string) $existingCust->NOCUST), ['', '-'], true)) {
+                        $nis = trim((string) $item['nis']);
                         $existingCust->update([
-                            'NOCUST' => $item['nis'],
+                            'NOCUST' => $nis,
                         ]);
+                        // Upgrade NODAF → NIS harus ikut buat/reset login Android (sm_user)
+                        AndroidLogonFixerProcedure::call($nis);
                     }
                 }
             }
