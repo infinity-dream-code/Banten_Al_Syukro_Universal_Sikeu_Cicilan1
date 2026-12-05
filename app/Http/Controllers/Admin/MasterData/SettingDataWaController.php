@@ -17,8 +17,8 @@ use Maatwebsite\Excel\Validators\ValidationException;
 class SettingDataWaController extends Controller
 {
     public string $title = "Master Data";
-    public string $mainTitle = "Update WA Walsan";
-    public string $dataTitle = "Update WA Walsan";
+    public string $mainTitle = "Setting Data WA";
+    public string $dataTitle = "Setting Data WA";
     public string $cacheKey = "import_setting_data_wa";
 
     public function index()
@@ -77,9 +77,7 @@ class SettingDataWaController extends Controller
                 );
             }
 
-            DB::beginTransaction();
             Excel::import(new ImportSettingDataWa(), $file);
-            DB::commit();
 
             $data = Cache::get($this->cacheKey);
 
@@ -171,7 +169,7 @@ class SettingDataWaController extends Controller
             );
         }
 
-        DB::beginTransaction();
+        DB::connection("DATA_MYSQL")->beginTransaction();
         try {
             foreach ($data as $item) {
                 if (($item["status"] ?? 0) != 1) {
@@ -188,7 +186,7 @@ class SettingDataWaController extends Controller
                 $existingCust->save();
             }
 
-            DB::commit();
+            DB::connection("DATA_MYSQL")->commit();
             Cache::forget($this->cacheKey);
 
             return response()->json(
@@ -196,7 +194,7 @@ class SettingDataWaController extends Controller
                 200,
             );
         } catch (Exception $e) {
-            DB::rollBack();
+            DB::connection("DATA_MYSQL")->rollBack();
 
             return response()->json(
                 [

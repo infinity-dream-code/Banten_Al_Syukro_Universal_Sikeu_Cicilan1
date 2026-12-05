@@ -62,6 +62,11 @@
                         <div data-i18n="Data Siswa">Data Siswa</div>
                     </a>
                 </li>
+                <li class="menu-item {{ Request::is(['admin/master-data/setting-data-wa*']) ? 'active' : '' }}">
+                    <a href="{{ route('admin.master-data.setting-data-wa.index') }}" class="menu-link">
+                        <div data-i18n="Setting Data WA">Setting Data WA</div>
+                    </a>
+                </li>
                 <li class="menu-item {{ Request::is(['admin/master-data/pindah-kelas*']) ? 'active' : '' }}">
                     <a href="{{ route('admin.master-data.pindah-kelas.index') }}" class="menu-link">
                         <div data-i18n="Pindah Kelas">Pindah Kelas</div>
