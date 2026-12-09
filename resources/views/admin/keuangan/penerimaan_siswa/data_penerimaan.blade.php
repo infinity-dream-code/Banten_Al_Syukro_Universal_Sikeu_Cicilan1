@@ -1268,27 +1268,35 @@
             }
 
             async function generateKuitansiAsync(biayaLayanan = false, rows = null) {
-                let data = Array.isArray(rows)
+                const fromSelection = !Array.isArray(rows);
+                let selected = Array.isArray(rows)
                     ? rows
                     : DT[`${dtOptions.tableId}`].rows({selected: true}).data().toArray();
-                data = data.filter(item => {
+
+                if (fromSelection && !selected[0]) {
+                    warningAlert('Silahkan pilih data pembayaran terlebih dahulu!');
+                    return;
+                }
+
+                let data = selected.filter(item => {
                     const tanggal = item.PAIDDT ?? item.TRXDATE;
                     const nominal = Number(item.BILLAM ?? item.DEBET ?? 0);
                     return tanggal && nominal > 0;
                 });
 
                 if (!data[0]) {
-                    warningAlert(rows
-                        ? 'Kuitansi hanya untuk tagihan yang sudah dibayar atau pernah dicicil.'
-                        : 'Silahkan pilih data pembayaran yang belum di-reversal!');
+                    warningAlert(fromSelection
+                        ? 'Data yang dipilih tidak bisa dicetak kuitansi (nominal 0 / tanggal bayar kosong).'
+                        : 'Kuitansi hanya untuk tagihan yang sudah dibayar atau pernah dicicil.');
                     return;
                 }
 
-                let firstValue = data[0]?.nocust;
-                let allSame = data.every(row => row.nocust === firstValue);
+                const siswaKey = (row) => String(row.NOCUST ?? row.nocust ?? row.CUSTID ?? '');
+                let firstValue = siswaKey(data[0]);
+                let allSame = data.every(row => siswaKey(row) === firstValue);
 
                 if (!allSame) {
-                    warningAlert('silahkan pilih siswa yang sama!');
+                    warningAlert('Silahkan pilih pembayaran siswa yang sama!');
                     return;
                 }
 
