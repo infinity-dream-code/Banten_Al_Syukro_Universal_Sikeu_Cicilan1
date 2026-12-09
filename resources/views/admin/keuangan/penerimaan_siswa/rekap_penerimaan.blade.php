@@ -695,8 +695,9 @@
                     TRANSNO: item.TRANSNO,
                 }));
 
-                const content = (typeof buildKuitansiAlSyukroBody === 'function')
-                    ? buildKuitansiAlSyukroBody({
+                Swal.close();
+                if (typeof printKuitansiAlSyukro === 'function') {
+                    printKuitansiAlSyukro({
                         siswa: {
                             ...siswa,
                             NMCUST: siswa.NMCUST || siswa.nmcust,
@@ -708,21 +709,10 @@
                         bank: siswa.FIDBANK,
                         biayaLayanan: 0,
                         tandaTangan: typeof tandaTangan !== 'undefined' ? tandaTangan : null,
-                        userName: typeof userName !== 'undefined' ? userName : 'Admin Keuangan',
                         formatMetode: formatMetodePembayaran,
                         nomor: tagihans[0]?.TRANSNO || tagihans[0]?.NOREFF || null,
-                    })
-                    : [];
-
-                Swal.close();
-                await generatePdf(
-                    (typeof KUITANSI_ALSYUKRO_TITLE !== 'undefined' ? KUITANSI_ALSYUKRO_TITLE : 'BUKTI PEMBAYARAN'),
-                    content,
-                    siswa.CODE02,
-                    (typeof KUITANSI_ALSYUKRO_PDF_OPTIONS !== 'undefined'
-                        ? KUITANSI_ALSYUKRO_PDF_OPTIONS
-                        : { titleUnderline: true, skipFooter: true, pageSize: { width: 600, height: 355 }, pageMargins: [24, 21, 24, 21] })
-                );
+                    });
+                }
             }
 
             document.querySelector('#main_table tbody')?.addEventListener('click', function (e) {
@@ -793,12 +783,12 @@
                             }
                         } else {
                             const errorMessages = {
-                                401: 'Sesi anda sudah habis 🙏 <br>Silahkan muat ulang halaman untuk melanjutkan! <br> jika masalah masih terjadi silahkan login kembali!',
-                                403: 'Anda tidak memiliki izin untuk mengakses halaman ini 😖',
-                                404: 'Halaman yang dituju tidak ditemukan 🧐',
-                                405: 'Metode tidak valid 🧐 <br>silahkan muat ulang halaman dan coba lagi!',
-                                419: 'Sesi anda sudah habis 🙏 <br>Silahkan muat ulang halaman untuk melanjutkan! <br> jika masalah masih terjadi silahkan login kembali!',
-                                429: 'Terlalu banyak permintaan akses <br>silahkan tunggu beberapa saat 🙏',
+                                401: 'Sesi anda sudah habis ?? <br>Silahkan muat ulang halaman untuk melanjutkan! <br> jika masalah masih terjadi silahkan login kembali!',
+                                403: 'Anda tidak memiliki izin untuk mengakses halaman ini ??',
+                                404: 'Halaman yang dituju tidak ditemukan ??',
+                                405: 'Metode tidak valid ?? <br>silahkan muat ulang halaman dan coba lagi!',
+                                419: 'Sesi anda sudah habis ?? <br>Silahkan muat ulang halaman untuk melanjutkan! <br> jika masalah masih terjadi silahkan login kembali!',
+                                429: 'Terlalu banyak permintaan akses <br>silahkan tunggu beberapa saat ??',
                             };
                             errorAlert(errorMessages[error.status] || "Terjadi kesalahan, silahkan coba memuat ulang halaman");
                         }
@@ -842,12 +832,12 @@
                             }
                         } else {
                             const errorMessages = {
-                                401: 'Sesi anda sudah habis 🙏 <br>Silahkan muat ulang halaman untuk melanjutkan! <br> jika masalah masih terjadi silahkan login kembali!',
-                                403: 'Anda tidak memiliki izin untuk mengakses halaman ini 😖',
-                                404: 'Halaman yang dituju tidak ditemukan 🧐',
-                                405: 'Metode tidak valid 🧐 <br>silahkan muat ulang halaman dan coba lagi!',
-                                419: 'Sesi anda sudah habis 🙏 <br>Silahkan muat ulang halaman untuk melanjutkan! <br> jika masalah masih terjadi silahkan login kembali!',
-                                429: 'Terlalu banyak permintaan akses <br>silahkan tunggu beberapa saat 🙏',
+                                401: 'Sesi anda sudah habis ?? <br>Silahkan muat ulang halaman untuk melanjutkan! <br> jika masalah masih terjadi silahkan login kembali!',
+                                403: 'Anda tidak memiliki izin untuk mengakses halaman ini ??',
+                                404: 'Halaman yang dituju tidak ditemukan ??',
+                                405: 'Metode tidak valid ?? <br>silahkan muat ulang halaman dan coba lagi!',
+                                419: 'Sesi anda sudah habis ?? <br>Silahkan muat ulang halaman untuk melanjutkan! <br> jika masalah masih terjadi silahkan login kembali!',
+                                429: 'Terlalu banyak permintaan akses <br>silahkan tunggu beberapa saat ??',
                             };
                             errorAlert(errorMessages[error.status] || "Terjadi kesalahan, silahkan coba memuat ulang halaman");
                         }
@@ -909,12 +899,12 @@
                         }
                     } else {
                         const errorMessages = {
-                            401: 'Sesi anda sudah habis 🙏 <br>Silahkan muat ulang halaman untuk melanjutkan! <br> jika masalah masih terjadi silahkan login kembali!',
-                            403: 'Anda tidak memiliki izin untuk mengakses halaman ini 😖',
-                            404: 'Halaman yang dituju tidak ditemukan 🧐',
-                            405: 'Metode tidak valid 🧐 <br>silahkan muat ulang halaman dan coba lagi!',
-                            419: 'Sesi anda sudah habis 🙏 <br>Silahkan muat ulang halaman untuk melanjutkan! <br> jika masalah masih terjadi silahkan login kembali!',
-                            429: 'Terlalu banyak permintaan akses <br>silahkan tunggu beberapa saat 🙏',
+                            401: 'Sesi anda sudah habis ?? <br>Silahkan muat ulang halaman untuk melanjutkan! <br> jika masalah masih terjadi silahkan login kembali!',
+                            403: 'Anda tidak memiliki izin untuk mengakses halaman ini ??',
+                            404: 'Halaman yang dituju tidak ditemukan ??',
+                            405: 'Metode tidak valid ?? <br>silahkan muat ulang halaman dan coba lagi!',
+                            419: 'Sesi anda sudah habis ?? <br>Silahkan muat ulang halaman untuk melanjutkan! <br> jika masalah masih terjadi silahkan login kembali!',
+                            429: 'Terlalu banyak permintaan akses <br>silahkan tunggu beberapa saat ??',
                         };
                         errorAlert(errorMessages[error.status] || "Terjadi kesalahan, silahkan coba memuat ulang halaman");
                     }

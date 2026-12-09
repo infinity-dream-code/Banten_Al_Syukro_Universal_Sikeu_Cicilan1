@@ -1149,9 +1149,9 @@ class DataPenerimaanController extends Controller
         $siswa = scctcust::where('CISTID', $tagihans[0]->CUSTID)->first();
         if ($siswa && $tagihans) {
             $siswa = $request->session()->get('siswa_tagihan_baru_dibayar');
-            // Samakan web tagihan: sheet 800×473px → pt (×0.75) = 600×355
+            // Samakan web tagihan: A4, margin 12mm
             $pdf = Pdf::loadView('pdf.kuitansi', ['tagihans' => $tagihans, 'siswa' => $siswa])
-                ->setPaper([0, 0, 600, 355], 'portrait');
+                ->setPaper('a4', 'portrait');
             return $pdf->download('bukti-pembayaran - ' . $siswa->nama . ' - ' . $siswa->nis . '.pdf');
         } else {
             return response()->json(['message' => 'Silakhan Lakukan pembayaran terlebih dahulu'], 422);

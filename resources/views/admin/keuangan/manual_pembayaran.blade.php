@@ -605,29 +605,19 @@
                     if (!result || !result.tagihans || !result.tagihans.length) throw createError('Data Tagihan Kosong', 422);
 
                     Swal.close();
-                    const data = await generateKuitansi(result);
-                    if (!data || !data.data) throw createError('Gagal membuat kuitansi', 422);
-
-                    await generatePdf(
-                        (typeof KUITANSI_ALSYUKRO_TITLE !== 'undefined' ? KUITANSI_ALSYUKRO_TITLE : 'BUKTI PEMBAYARAN'),
-                        data.data,
-                        data.unit || false,
-                        (typeof KUITANSI_ALSYUKRO_PDF_OPTIONS !== 'undefined'
-                            ? KUITANSI_ALSYUKRO_PDF_OPTIONS
-                            : { titleUnderline: true, skipFooter: true, pageSize: { width: 600, height: 355 }, pageMargins: [24, 21, 24, 21] })
-                    );
+                    await generateKuitansi(result);
                 } catch (error) {
                     if (error.status === 422) {
                         errorAlert(error.message);
                         if (error.error || error.errors) processErros(error.error || error.errors);
                     } else {
                         const errorMessages = {
-                            401: 'Sesi anda sudah habis 🙏 <br>Silahkan muat ulang halaman untuk melanjutkan!',
-                            403: 'Anda tidak memiliki izin untuk mengakses halaman ini 😖',
-                            404: 'Halaman yang dituju tidak ditemukan 🧐',
-                            405: 'Metode tidak valid 🧐 <br>silahkan muat ulang halaman dan coba lagi!',
-                            419: 'Sesi anda sudah habis 🙏 <br>Silahkan muat ulang halaman untuk melanjutkan!',
-                            429: 'Terlalu banyak permintaan akses <br>silahkan tunggu beberapa saat 🙏',
+                            401: 'Sesi anda sudah habis ?? <br>Silahkan muat ulang halaman untuk melanjutkan!',
+                            403: 'Anda tidak memiliki izin untuk mengakses halaman ini ??',
+                            404: 'Halaman yang dituju tidak ditemukan ??',
+                            405: 'Metode tidak valid ?? <br>silahkan muat ulang halaman dan coba lagi!',
+                            419: 'Sesi anda sudah habis ?? <br>Silahkan muat ulang halaman untuk melanjutkan!',
+                            429: 'Terlalu banyak permintaan akses <br>silahkan tunggu beberapa saat ??',
                         };
                         errorAlert(errorMessages[error.status] || 'Terjadi kesalahan, silahkan coba memuat ulang halaman');
                     }
@@ -936,22 +926,16 @@
                         ? Number(data.biaya_layanan)
                         : (fidBank === '1140002' ? 0 : 2000);
 
-                    const bodyContent = (typeof buildKuitansiAlSyukroBody === 'function')
-                        ? buildKuitansiAlSyukroBody({
+                    if (typeof printKuitansiAlSyukro === 'function') {
+                        printKuitansiAlSyukro({
                             siswa: siswa,
                             tagihans: data.tagihans || [],
                             bank: paymentBank,
                             biayaLayanan: biayaLayanan,
                             tandaTangan: typeof tandaTangan !== 'undefined' ? tandaTangan : null,
-                            userName: typeof userName !== 'undefined' ? userName : 'Admin Keuangan',
                             formatMetode: formatMetodePembayaran,
-                        })
-                        : [];
-
-                    const forPdf = [];
-                    forPdf['unit'] = siswa.CODE02;
-                    forPdf['data'] = bodyContent;
-                    return forPdf;
+                        });
+                    }
                 } catch (e) {
                     console.log(e);
                 }

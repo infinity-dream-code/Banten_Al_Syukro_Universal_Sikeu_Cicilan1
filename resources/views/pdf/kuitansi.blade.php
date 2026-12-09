@@ -1,8 +1,8 @@
 @extends('layouts.export.kop_file')
 @section('title', 'Bukti Pembayaran')
 @section('hide_default_footer', true)
-{{-- Setengah A4 / slip kuitansi --}}
-@section('page_margin', '10mm')
+{{-- Samakan web tagihan: A4 margin 12mm --}}
+@section('page_margin', '12mm')
 @section('content')
     @php
         use App\Support\PeriodeHelper;
