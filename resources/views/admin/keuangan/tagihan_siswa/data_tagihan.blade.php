@@ -1435,11 +1435,12 @@
                     }
 
                     const orientation = 'portrait';
-                    const pageMargins = [20, 20, 20, 20];
+                    const pageSize = options.pageSize || 'A4';
+                    const pageMargins = options.pageMargins || [20, 20, 20, 20];
                     const tanggalSekarang = new Date().toLocaleDateString('id-ID', {
                         weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
                     });
-                    const availableWidth = getContentWidth('A4', orientation, pageMargins);
+                    const availableWidth = getContentWidth(pageSize, orientation, pageMargins);
 
                     // Header (shared)
                                         const headerTable = (typeof buildPdfKopHeader === 'function')
@@ -1523,7 +1524,7 @@
                             title: String(title || 'KARTU TAGIHAN SISWA').toUpperCase(),
                             subject: 'KARTU TAGIHAN SISWA'
                         },
-                        pageSize: 'A4',
+                        pageSize: pageSize,
                         pageOrientation: orientation,
                         pageMargins: pageMargins,
                         content: content,
@@ -1642,7 +1643,9 @@
                     (typeof KUITANSI_ALSYUKRO_TITLE !== 'undefined' ? KUITANSI_ALSYUKRO_TITLE : 'BUKTI PEMBAYARAN'),
                     content,
                     siswa.CODE02,
-                    { titleUnderline: true, skipFooter: true }
+                    (typeof KUITANSI_ALSYUKRO_PDF_OPTIONS !== 'undefined'
+                        ? KUITANSI_ALSYUKRO_PDF_OPTIONS
+                        : { titleUnderline: true, skipFooter: true, pageSize: 'A4', pageMargins: [34, 34, 34, 34] })
                 );
             }
 

@@ -610,7 +610,9 @@
                         (typeof KUITANSI_ALSYUKRO_TITLE !== 'undefined' ? KUITANSI_ALSYUKRO_TITLE : 'BUKTI PEMBAYARAN'),
                         data.data,
                         data.unit ?? false,
-                        { titleUnderline: true, skipFooter: true }
+                        (typeof KUITANSI_ALSYUKRO_PDF_OPTIONS !== 'undefined'
+                            ? KUITANSI_ALSYUKRO_PDF_OPTIONS
+                            : { titleUnderline: true, skipFooter: true, pageSize: 'A4', pageMargins: [34, 34, 34, 34] })
                     )
                     // if (!result['tagihans'] || result['tagihans'].length === 0) {
                     //     console.log('kosong');
@@ -925,11 +927,12 @@
                     }
 
                     const orientation = 'portrait';
-                    const pageMargins = [20, 20, 20, 20];
+                    const pageSize = options.pageSize || 'A4';
+                    const pageMargins = options.pageMargins || [20, 20, 20, 20];
                     const tanggalSekarang = new Date().toLocaleDateString('id-ID', {
                         weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
                     });
-                    const availableWidth = getContentWidth('A4', orientation, pageMargins);
+                    const availableWidth = getContentWidth(pageSize, orientation, pageMargins);
 
                                         const headerTable = (typeof buildPdfKopHeader === 'function')
                         ? buildPdfKopHeader(logo)
@@ -992,14 +995,23 @@
                                 }
                             ]
                         },
-                        {text: title, style: 'title', margin: [0, 5, 0, 5]},
-                        ...bodyContent,
-                        footer
                     ];
+                    if (title) {
+                        content.push({
+                            text: String(title || ''),
+                            style: 'title',
+                            decoration: options.titleUnderline ? 'underline' : undefined,
+                            margin: [0, 5, 0, 5],
+                        });
+                    }
+                    content.push(...(bodyContent || []));
+                    if (!options.skipFooter) {
+                        content.push(footer);
+                    }
 
                     // PDF definition
                     const docDefinition = {
-                        pageSize: 'A4',
+                        pageSize: pageSize,
                         pageOrientation: orientation,
                         pageMargins: pageMargins,
                         content: content,

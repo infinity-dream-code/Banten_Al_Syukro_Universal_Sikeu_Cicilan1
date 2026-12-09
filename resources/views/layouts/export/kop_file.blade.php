@@ -6,7 +6,7 @@
     <title>@yield('title')</title>
 
     <style type="text/css">
-        @page { margin: 30px; }
+        @page { margin: @yield('page_margin', '30px'); }
 
         * {
             font-family: Verdana, Arial, sans-serif;

@@ -268,5 +268,15 @@
         };
 
         window.KUITANSI_ALSYUKRO_TITLE = 'BUKTI PEMBAYARAN';
+        // Samakan dengan web tagihan: @page { size: A4; margin: 12mm }
+        // 12mm ≈ 34pt (pdfMake memakai satuan point)
+        window.KUITANSI_ALSYUKRO_PAGE_SIZE = 'A4';
+        window.KUITANSI_ALSYUKRO_PAGE_MARGINS = [34, 34, 34, 34];
+        window.KUITANSI_ALSYUKRO_PDF_OPTIONS = {
+            titleUnderline: true,
+            skipFooter: true,
+            pageSize: window.KUITANSI_ALSYUKRO_PAGE_SIZE,
+            pageMargins: window.KUITANSI_ALSYUKRO_PAGE_MARGINS,
+        };
     })(window);
 </script>

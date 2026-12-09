@@ -606,8 +606,9 @@
                     const assets = window.PDF_KOP_ASSETS || {};
                     const logo = assets.schoolLogo || '';
                     const orientation = 'portrait';
-                    const pageMargins = [20, 20, 20, 20];
-                    const availableWidth = getContentWidth('A4', orientation, pageMargins);
+                    const pageSize = options.pageSize || 'A4';
+                    const pageMargins = options.pageMargins || [20, 20, 20, 20];
+                    const availableWidth = getContentWidth(pageSize, orientation, pageMargins);
                     const headerTable = (typeof buildPdfKopHeader === 'function')
                         ? buildPdfKopHeader(logo)
                         : { text: (assets.namaInstansi || '').toUpperCase(), style: 'headerBig', alignment: 'center' };
@@ -634,7 +635,7 @@
 
                     const docDefinition = {
                         info: { title: String(title || 'BUKTI PEMBAYARAN').toUpperCase() },
-                        pageSize: 'A4',
+                        pageSize: pageSize,
                         pageOrientation: orientation,
                         pageMargins: pageMargins,
                         content: content,
@@ -713,7 +714,9 @@
                     (typeof KUITANSI_ALSYUKRO_TITLE !== 'undefined' ? KUITANSI_ALSYUKRO_TITLE : 'BUKTI PEMBAYARAN'),
                     content,
                     siswa.CODE02,
-                    { titleUnderline: true, skipFooter: true }
+                    (typeof KUITANSI_ALSYUKRO_PDF_OPTIONS !== 'undefined'
+                        ? KUITANSI_ALSYUKRO_PDF_OPTIONS
+                        : { titleUnderline: true, skipFooter: true, pageSize: 'A4', pageMargins: [34, 34, 34, 34] })
                 );
             }
 

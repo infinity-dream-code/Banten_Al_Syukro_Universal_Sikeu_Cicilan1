@@ -612,7 +612,9 @@
                         (typeof KUITANSI_ALSYUKRO_TITLE !== 'undefined' ? KUITANSI_ALSYUKRO_TITLE : 'BUKTI PEMBAYARAN'),
                         data.data,
                         data.unit || false,
-                        { titleUnderline: true, skipFooter: true }
+                        (typeof KUITANSI_ALSYUKRO_PDF_OPTIONS !== 'undefined'
+                            ? KUITANSI_ALSYUKRO_PDF_OPTIONS
+                            : { titleUnderline: true, skipFooter: true, pageSize: 'A4', pageMargins: [34, 34, 34, 34] })
                     );
                 } catch (error) {
                     if (error.status === 422) {
@@ -824,11 +826,12 @@
                     if (unit_logo) logo = await getLogoUnit(unit_logo);
 
                     const orientation = 'portrait';
-                    const pageMargins = [20, 20, 20, 20];
+                    const pageSize = options.pageSize || 'A4';
+                    const pageMargins = options.pageMargins || [20, 20, 20, 20];
                     const tanggalNow = new Date().toLocaleDateString('id-ID', {
                         weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
                     });
-                    const availableWidth = getContentWidth('A4', orientation, pageMargins);
+                    const availableWidth = getContentWidth(pageSize, orientation, pageMargins);
 
                     const headerTable = (typeof buildPdfKopHeader === 'function')
                         ? buildPdfKopHeader(logo)
@@ -887,7 +890,7 @@
                     }
 
                     const docDefinition = {
-                        pageSize: 'A4',
+                        pageSize: pageSize,
                         pageOrientation: orientation,
                         pageMargins: pageMargins,
                         content: content,
