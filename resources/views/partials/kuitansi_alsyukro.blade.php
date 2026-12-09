@@ -268,10 +268,12 @@
         };
 
         window.KUITANSI_ALSYUKRO_TITLE = 'BUKTI PEMBAYARAN';
-        // Ukuran slip kuitansi = setengah A4 (210mm x 148mm), mirip tampilan web tagihan.
-        // pdfMake: width/height dalam point (1 inch = 72pt, 1mm ≈ 2.834pt)
-        window.KUITANSI_ALSYUKRO_PAGE_SIZE = { width: 595.28, height: 420.94 };
-        window.KUITANSI_ALSYUKRO_PAGE_MARGINS = [28, 24, 28, 24]; // ~10mm / 8.5mm
+        // Samakan dengan web-tagihan kuitansi.blade.php:
+        //   .sheet { max-width:800px; padding:28px 32px }
+        // Konversi CSS px (96dpi) → pdfMake pt (72dpi): px * 0.75
+        // 800×473px ≈ rasio slip landscape (contoh cetak 1024×606)
+        window.KUITANSI_ALSYUKRO_PAGE_SIZE = { width: 600, height: 355 }; // 800px × 473px
+        window.KUITANSI_ALSYUKRO_PAGE_MARGINS = [24, 21, 24, 21]; // 32px / 28px
         window.KUITANSI_ALSYUKRO_PDF_OPTIONS = {
             titleUnderline: true,
             skipFooter: true,

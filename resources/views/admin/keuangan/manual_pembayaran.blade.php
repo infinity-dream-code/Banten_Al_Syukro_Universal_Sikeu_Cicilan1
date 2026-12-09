@@ -614,7 +614,7 @@
                         data.unit || false,
                         (typeof KUITANSI_ALSYUKRO_PDF_OPTIONS !== 'undefined'
                             ? KUITANSI_ALSYUKRO_PDF_OPTIONS
-                            : { titleUnderline: true, skipFooter: true, pageSize: { width: 595.28, height: 420.94 }, pageMargins: [28, 24, 28, 24] })
+                            : { titleUnderline: true, skipFooter: true, pageSize: { width: 600, height: 355 }, pageMargins: [24, 21, 24, 21] })
                     );
                 } catch (error) {
                     if (error.status === 422) {
