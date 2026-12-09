@@ -595,9 +595,14 @@
             }
 
             function getContentWidth(pageSize = 'A4', orientation = 'portrait', margins = [20, 20, 20, 20]) {
-                const sizes = { A4: [595.28, 841.89] };
-                const size = sizes[pageSize] || sizes.A4;
-                const width = orientation === 'landscape' ? size[1] : size[0];
+                const sizes = { A4: [595.28, 841.89], A5: [419.53, 595.28] };
+                let width;
+                if (pageSize && typeof pageSize === 'object' && pageSize.width) {
+                    width = Number(pageSize.width) || sizes.A4[0];
+                } else {
+                    const size = sizes[pageSize] || sizes.A4;
+                    width = orientation === 'landscape' ? size[1] : size[0];
+                }
                 return width - (margins[0] || 0) - (margins[2] || 0);
             }
 
@@ -716,7 +721,7 @@
                     siswa.CODE02,
                     (typeof KUITANSI_ALSYUKRO_PDF_OPTIONS !== 'undefined'
                         ? KUITANSI_ALSYUKRO_PDF_OPTIONS
-                        : { titleUnderline: true, skipFooter: true, pageSize: 'A4', pageMargins: [34, 34, 34, 34] })
+                        : { titleUnderline: true, skipFooter: true, pageSize: { width: 595.28, height: 420.94 }, pageMargins: [28, 24, 28, 24] })
                 );
             }
 

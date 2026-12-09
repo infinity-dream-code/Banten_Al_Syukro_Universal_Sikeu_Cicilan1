@@ -614,7 +614,7 @@
                         data.unit || false,
                         (typeof KUITANSI_ALSYUKRO_PDF_OPTIONS !== 'undefined'
                             ? KUITANSI_ALSYUKRO_PDF_OPTIONS
-                            : { titleUnderline: true, skipFooter: true, pageSize: 'A4', pageMargins: [34, 34, 34, 34] })
+                            : { titleUnderline: true, skipFooter: true, pageSize: { width: 595.28, height: 420.94 }, pageMargins: [28, 24, 28, 24] })
                     );
                 } catch (error) {
                     if (error.status === 422) {
@@ -767,9 +767,14 @@
                 pageSize = pageSize || 'A4';
                 orientation = orientation || 'portrait';
                 margins = margins || [30, 30, 30, 30];
-                const sizes = { A4: [595.28, 841.89], A3: [841.89, 1190.55], LETTER: [612, 792], LEGAL: [612, 1008] };
-                const size = sizes[String(pageSize).toUpperCase()] || sizes.A4;
-                const pageW = orientation === 'landscape' ? size[1] : size[0];
+                const sizes = { A4: [595.28, 841.89], A5: [419.53, 595.28], A3: [841.89, 1190.55], LETTER: [612, 792], LEGAL: [612, 1008] };
+                let pageW;
+                if (pageSize && typeof pageSize === 'object' && pageSize.width) {
+                    pageW = Number(pageSize.width) || sizes.A4[0];
+                } else {
+                    const size = sizes[String(pageSize).toUpperCase()] || sizes.A4;
+                    pageW = orientation === 'landscape' ? size[1] : size[0];
+                }
                 return pageW - margins[0] - margins[2];
             }
 

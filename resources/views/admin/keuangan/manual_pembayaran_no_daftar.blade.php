@@ -614,7 +614,7 @@
                         data.unit ?? false,
                         (typeof KUITANSI_ALSYUKRO_PDF_OPTIONS !== 'undefined'
                             ? KUITANSI_ALSYUKRO_PDF_OPTIONS
-                            : { titleUnderline: true, skipFooter: true, pageSize: 'A4', pageMargins: [34, 34, 34, 34] })
+                            : { titleUnderline: true, skipFooter: true, pageSize: { width: 595.28, height: 420.94 }, pageMargins: [28, 24, 28, 24] })
                     )
                     // if (!result['tagihans'] || result['tagihans'].length === 0) {
                     //     console.log('kosong');
@@ -839,15 +839,19 @@
             function getContentWidth(pageSize = 'A4', orientation = 'portrait', margins = [30, 30, 30, 30]) {
                 const sizes = {
                     A4: [595.28, 841.89],
+                    A5: [419.53, 595.28],
                     A3: [841.89, 1190.55],
                     LETTER: [612, 792],
                     LEGAL: [612, 1008]
                 };
-                const key = String(pageSize).toUpperCase();
-                const size = sizes[key] || sizes.A4;
-
-                // swap width/height for landscape
-                const pageW = orientation === 'landscape' ? size[1] : size[0];
+                let pageW;
+                if (pageSize && typeof pageSize === 'object' && pageSize.width) {
+                    pageW = Number(pageSize.width) || sizes.A4[0];
+                } else {
+                    const key = String(pageSize).toUpperCase();
+                    const size = sizes[key] || sizes.A4;
+                    pageW = orientation === 'landscape' ? size[1] : size[0];
+                }
                 const [ml, , mr] = margins;
                 return pageW - ml - mr;
             }
